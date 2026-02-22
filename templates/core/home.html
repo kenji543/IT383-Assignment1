@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Asset Manager</title>
+</head>
+
+<body class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="d-flex justify-content-end mb-2">
+                {% if user.is_authenticated %}
+                <span class="me-2 align-self-center">Hello, <strong>{{ user.username }}</strong></span>
+                <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">Logout</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm me-2">Login</a>
+                <a href="{% url 'register' %}" class="btn btn-outline-success btn-sm">Register</a>
+                {% endif %}
+            </div>
+
+            <h1 class="mb-4">Joebert's Management</h1>
+            <p class="lead mb-5">Manage your organization's projects, assets, and more.</p>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">Dashboard</h3>
+                            <p class="card-text flex-grow-1">View executive summaries, financial stats, and departmental
+                                costs.</p>
+                            <a href="{% url 'dashboard' %}" class="btn btn-primary mt-auto">Go to Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="card-title">Assets</h3>
+                            <p class="card-text flex-grow-1">Manage company assets, track assignments, and log
+                                maintenance repairs.</p>
+                            <a href="{% url 'asset_list' %}" class="btn btn-success mt-auto">Go to Asset List</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

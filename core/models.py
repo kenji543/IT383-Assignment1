@@ -70,3 +70,14 @@ class StockMovement(TimeStampModel):
         self.product.stock_qty += self.quantity # product.stock_qty = product.stock_qty + self.quantity
         self.product.save()
         super().save(*args, **kwargs)
+
+from django.utils.timezone import now
+
+class MaintenanceLog(models.Model):
+    asset = models.ForeignKey(Asset, on_delete=models.CASCADE, related_name='maintenance_logs')
+    description = models.TextField()
+    cost = models.DecimalField(max_digits=10, decimal_places=2)
+    date_repaired = models.DateField(default=now)
+
+    def __str__(self):
+        return f"Maintenance for {self.asset.name} on {self.date_repaired}"
